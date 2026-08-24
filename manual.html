@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activación de WhatsApp Clínico · Qrystalos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --base:#F5FAF9;
+    --card:#FFFFFF;
+    --ink:#16302E;
+    --ink-soft:#4A5F5C;
+    --teal:#0E7C7B;
+    --teal-deep:#0A5C5B;
+    --mint:#CFEBDE;
+    --amber:#E2963A;
+    --line:#DCE9E6;
+    --mono-bg:#0F2624;
+    --clinica:#0E7C7B;
+    --clinica-bg:#CFEBDE;
+    --qrystalos:#2563EB;
+    --qrystalos-bg:#DBEAFE;
+    --both:#7C3AED;
+    --both-bg:#EDE9FE;
+    --success:#0B6B4A;
+    --success-bg:#D8F3E8;
+    --radius:14px;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--base);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  code, .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:var(--teal-deep);}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  header{
+    background:linear-gradient(180deg,#0E2624 0%, #123634 100%);
+    color:#EAF5F2;
+    padding:56px 24px 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .header-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#8FD9CC;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:#43E6B0;
+    box-shadow:0 0 0 0 rgba(67,230,176,0.6);
+    animation:beepdot 2.4s infinite;
+  }
+  @keyframes beepdot{
+    0%{box-shadow:0 0 0 0 rgba(67,230,176,0.55);}
+    70%{box-shadow:0 0 0 9px rgba(67,230,176,0);}
+    100%{box-shadow:0 0 0 0 rgba(67,230,176,0);}
+  }
+  header h1{
+    font-size:clamp(28px, 4.4vw, 42px);
+    max-width:18ch;
+    color:#FFFFFF;
+  }
+  header p.sub{
+    max-width:58ch;
+    color:#B9D8D2;
+    font-size:16px;
+    margin-top:14px;
+  }
+
+  .vitals{
+    margin-top:34px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    padding:16px 18px;
+    backdrop-filter:blur(2px);
+  }
+  .vitals-top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .vitals-top .pct{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:22px;
+    font-weight:500;
+    color:#43E6B0;
+  }
+  .vitals-top .count{
+    font-size:14px;
+    color:#B9D8D2;
+  }
+  .progress-bar{
+    height:8px;
+    background:rgba(255,255,255,0.12);
+    border-radius:99px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#43E6B0,#8FD9CC);
+    border-radius:99px;
+    transition:width 0.5s ease;
+  }
+  .vitals small{
+    color:#7FA69E;
+    font-size:11.5px;
+    display:block;
+    margin-top:8px;
+  }
+
+  header::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(600px 300px at 85% -10%, rgba(67,230,176,0.10), transparent 60%);
+    z-index:1;
+  }
+  .header-spacer{height:40px;}
+
+  main{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px 80px;
+  }
+  .toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:-26px 0 28px;
+    position:relative;
+    z-index:3;
+  }
+  .toolbar-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 16px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    box-shadow:0 8px 24px -14px rgba(14,60,58,0.25);
+    flex:1;
+    min-width:200px;
+  }
+  .toolbar-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  button.reset, a.printbtn{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--teal-deep);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 14px;
+    cursor:pointer;
+    box-shadow:0 8px 24px -14px rgba(14,60,58,0.25);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    white-space:nowrap;
+  }
+  button.reset:hover, a.printbtn:hover{background:var(--mint);}
+
+  .panel{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    margin-bottom:28px;
+    box-shadow:0 10px 30px -20px rgba(14,60,58,0.2);
+  }
+  .panel h2{font-size:20px; margin-bottom:12px;}
+  .panel > p{color:var(--ink-soft); font-size:15px; margin:0 0 14px;}
+
+  .prereq-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:grid;
+    gap:8px;
+  }
+  .prereq-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .prereq-list li:last-child{border-bottom:none;}
+  .prereq-list li::before{
+    content:"✓";
+    flex-shrink:0;
+    width:22px;height:22px;
+    background:var(--mint);
+    color:var(--teal-deep);
+    border-radius:6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:700;
+    margin-top:1px;
+  }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .legend-item{
+    font-size:12.5px;
+    font-weight:500;
+    padding:5px 10px;
+    border-radius:8px;
+  }
+  .legend-clinica{background:var(--clinica-bg); color:var(--clinica);}
+  .next-steps{
+    margin-top:48px;
+    background:var(--card);
+    border:2px solid var(--teal);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .next-steps h2{font-size:20px; margin-bottom:10px;}
+  .next-steps > p{color:var(--ink-soft); font-size:15px; margin:0 0 16px;}
+  .next-steps ol{
+    margin:0;
+    padding-left:20px;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+  .next-steps li{margin-bottom:8px;}
+  .next-steps li strong{color:var(--ink);}
+
+  .toc{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+    gap:8px;
+    margin-top:4px;
+  }
+  .toc a{
+    display:block;
+    padding:10px 12px;
+    background:var(--base);
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-size:13.5px;
+    color:var(--ink);
+    text-decoration:none;
+    transition:background 0.15s, border-color 0.15s;
+  }
+  .toc a:hover{background:var(--mint); border-color:var(--teal);}
+  .toc a.done{color:var(--ink-soft); text-decoration:line-through;}
+
+  .phase-header{
+    margin:36px 0 18px;
+    padding:14px 18px;
+    border-radius:12px;
+    border-left:4px solid var(--teal);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left-width:4px;
+  }
+  .phase-header h2{font-size:17px; margin-bottom:4px;}
+  .phase-header p{font-size:14px; color:var(--ink-soft); margin:0;}
+  .phase-header.phase-2{border-left-color:var(--both);}
+  .phase-header.phase-3{border-left-color:var(--qrystalos);}
+
+  .timeline{position:relative; margin-top:10px;}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:23px;
+    top:8px;
+    bottom:8px;
+    width:2px;
+    background:var(--line);
+  }
+  .step{
+    position:relative;
+    padding-left:66px;
+    margin-bottom:14px;
+    scroll-margin-top:24px;
+  }
+  .step-node{
+    position:absolute;
+    left:0; top:2px;
+    width:48px; height:48px;
+    border-radius:50%;
+    background:var(--card);
+    border:2px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:16px;
+    color:var(--ink-soft);
+    z-index:2;
+    transition:all 0.25s ease;
+  }
+  .step.done .step-node{
+    background:var(--teal);
+    border-color:var(--teal);
+    color:#fff;
+    animation:pulseNode 0.5s ease;
+  }
+  @keyframes pulseNode{
+    0%{transform:scale(1);}
+    35%{transform:scale(1.28);box-shadow:0 0 0 8px rgba(14,124,123,0.18);}
+    100%{transform:scale(1);box-shadow:0 0 0 0 rgba(14,124,123,0);}
+  }
+  .step-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 10px 30px -20px rgba(14,60,58,0.35);
+    overflow:hidden;
+    transition:border-color 0.2s, box-shadow 0.2s;
+  }
+  .step-card.open{
+    border-color:var(--teal);
+    box-shadow:0 10px 30px -18px rgba(14,124,123,0.35);
+  }
+  .step-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:14px;
+    padding:18px 20px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .step-head h3{font-size:18px; color:var(--ink);}
+  .step-meta{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+  }
+  .who{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:6px;
+    font-weight:500;
+  }
+  .who-clinica{color:var(--clinica); background:var(--clinica-bg);}
+  .who-qrystalos{color:var(--qrystalos); background:var(--qrystalos-bg);}
+  .who-both{color:var(--both); background:var(--both-bg);}
+  .time{
+    font-size:12px;
+    color:var(--ink-soft);
+    background:var(--base);
+    padding:3px 8px;
+    border-radius:6px;
+    border:1px solid var(--line);
+  }
+  .step-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
+  }
+  .check{
+    width:24px; height:24px;
+    border-radius:7px;
+    border:2px solid var(--line);
+    background:#fff;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .check svg{width:14px; height:14px; opacity:0; transition:opacity .15s;}
+  .step.done .check{background:var(--teal); border-color:var(--teal);}
+  .step.done .check svg{opacity:1;}
+  .chev{
+    width:20px;height:20px;
+    color:var(--ink-soft);
+    transition:transform 0.25s ease;
+    flex-shrink:0;
+    margin-top:2px;
+  }
+  .step-card.open .chev{transform:rotate(180deg);}
+
+  .step-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.35s ease;
+    border-top:1px solid transparent;
+  }
+  .step-card.open .step-body{border-top:1px solid var(--line);}
+  .step-body-inner{
+    padding:18px 20px 22px;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .step-body-inner ol, .step-body-inner ul{padding-left:20px; margin:8px 0 14px;}
+  .step-body-inner li{margin-bottom:6px;}
+  .step-body-inner strong{color:var(--ink);}
+  .step-intro{
+    background:var(--base);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:14px;
+    font-size:14.5px;
+  }
+  .step-intro b{color:var(--ink);}
+
+  .tip, .warn, .outcome{
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:13.5px;
+    margin-top:12px;
+    display:flex;
+    gap:10px;
+  }
+  .tip{background:var(--mint); color:#0B4C3F;}
+  .warn{background:#FBEBD8; color:#7A4713;}
+  .outcome{background:var(--success-bg); color:var(--success);}
+  .tip b, .warn b, .outcome b{color:inherit;}
+  .badge-icon{flex-shrink:0; font-size:15px; line-height:1.4;}
+
+  code.field{
+    background:var(--mono-bg);
+    color:#8FE6D8;
+    padding:2px 7px;
+    border-radius:5px;
+    font-size:13px;
+  }
+  .tech-note{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+  }
+
+  .btn-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:10px;
+    padding:9px 14px;
+    background:var(--teal);
+    color:#fff !important;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:500;
+    text-decoration:none;
+    transition:background 0.15s;
+  }
+  .btn-link:hover{background:var(--teal-deep);}
+
+  .summary{margin-top:48px;}
+  .summary-cards{
+    display:grid;
+    gap:12px;
+    margin-top:16px;
+  }
+  .summary-card{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:12px;
+    align-items:center;
+    padding:14px 16px;
+    background:var(--base);
+    border:1px solid var(--line);
+    border-radius:12px;
+    font-size:14px;
+  }
+  .summary-card .phase-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:500;
+    color:var(--teal-deep);
+    background:var(--mint);
+    padding:4px 8px;
+    border-radius:6px;
+    text-align:center;
+  }
+  .summary-card .resp{
+    font-size:12px;
+    font-weight:500;
+    padding:4px 10px;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+
+  .help{
+    margin-top:48px;
+    background:linear-gradient(135deg, #0E2624 0%, #123634 100%);
+    color:#EAF5F2;
+    border-radius:var(--radius);
+    padding:28px 24px;
+    text-align:center;
+  }
+  .help h2{color:#fff; font-size:20px; margin-bottom:8px;}
+  .help p{color:#B9D8D2; font-size:15px; margin:0 0 16px; max-width:48ch; margin-left:auto; margin-right:auto;}
+  .help a{
+    display:inline-block;
+    background:#43E6B0;
+    color:#0E2624 !important;
+    font-weight:600;
+    padding:12px 20px;
+    border-radius:10px;
+    text-decoration:none;
+  }
+  .help a:hover{background:#8FD9CC;}
+
+  .glossary{margin-top:32px;}
+  .glossary details{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--card);
+    overflow:hidden;
+  }
+  .glossary summary{
+    padding:16px 20px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:15px;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .glossary summary::-webkit-details-marker{display:none;}
+  .glossary summary::after{content:"＋"; color:var(--ink-soft); font-size:18px;}
+  .glossary details[open] summary::after{content:"－";}
+  .glossary dl{
+    margin:0;
+    padding:0 20px 18px;
+    border-top:1px solid var(--line);
+  }
+  .glossary dt{
+    font-weight:600;
+    font-size:14px;
+    color:var(--ink);
+    margin-top:14px;
+  }
+  .glossary dd{
+    margin:4px 0 0;
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 24px 50px;
+    color:var(--ink-soft);
+    font-size:12.5px;
+  }
+
+  @media print{
+    header::after, .toolbar, .toc, .help{display:none;}
+    .step-body{max-height:none !important;}
+    body{background:#fff;}
+    .step-card.open{border-color:var(--line);}
+  }
+  @media (max-width:640px){
+    .step{padding-left:56px;}
+    .step-node{width:40px; height:40px; left:0; font-size:14px;}
+    .timeline::before{left:19px;}
+    .summary-card{grid-template-columns:1fr; gap:8px;}
+    .toolbar-actions{width:100%;}
+    .toolbar-actions .printbtn, .toolbar-actions .reset{flex:1; justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="eyebrow"><span class="dot"></span> Asistencia clínica por WhatsApp</span>
+    <h1>Activa WhatsApp para tu clínica</h1>
+    <p class="sub">Esta guía explica lo que <strong>tú, como clínica</strong>, debes hacer en Meta para activar WhatsApp. Son 8 pasos en total — al terminarlos, avisa a soporte para la activación final.</p>
+
+    <div class="vitals">
+      <div class="vitals-top">
+        <span class="pct" id="pctLabel">0%</span>
+        <span class="count" id="countLabel">0 de 8 pasos completados</span>
+      </div>
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <small>Tu avance se guarda automáticamente en este equipo</small>
+    </div>
+  </div>
+  <div class="header-spacer"></div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="toolbar-card">Marca cada paso cuando lo completes. Todo lo que ves aquí lo haces tú en Meta.</div>
+    <div class="toolbar-actions">
+      <a class="printbtn" href="javascript:window.print()">Imprimir / PDF</a>
+      <button class="reset" id="resetBtn" type="button">Reiniciar</button>
+    </div>
+  </div>
+
+  <section class="panel" id="antes-de-empezar">
+    <h2>Antes de empezar</h2>
+    <p>Reúne estos materiales y tenlos a la mano. Así evitarás pausas a mitad del proceso.</p>
+    <ul class="prereq-list">
+      <li>Correo corporativo de la clínica (no Gmail ni Hotmail personal)</li>
+      <li>Documentos legales: Cámara de Comercio, NIT/RUT y factura de servicios a nombre de la empresa</li>
+      <li>Número de teléfono nuevo que <strong>no</strong> tenga WhatsApp activo</li>
+      <li>Logo de la clínica, dirección y sitio web</li>
+      <li>Persona con rol de <strong>administrador</strong> en la cuenta de Meta (puede ser la misma que hace estos pasos)</li>
+      <li>Correo de contacto de soporte (te lo enviará tu asesor comercial)</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Tus 8 pasos</h2>
+    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:15px;">Todo lo que aparece aquí lo haces tú desde la cuenta de Meta de tu clínica.</p>
+    <nav class="toc" id="toc">
+      <a href="#paso-1">1. Cuenta Meta Business</a>
+      <a href="#paso-2">2. Verificar empresa</a>
+      <a href="#paso-3">3. Activar WhatsApp</a>
+      <a href="#paso-4">4. Número de teléfono</a>
+      <a href="#paso-5">5. Aceptar términos</a>
+      <a href="#paso-6">6. Autorizar vinculación</a>
+      <a href="#paso-7">7. Configurar conexión</a>
+      <a href="#paso-8">8. Plantillas de mensajes</a>
+    </nav>
+  </section>
+
+  <div class="phase-header phase-1">
+    <h2>Fase 1 — Registro en Meta</h2>
+    <p>Pasos 1 al 5 · Los realizas tú en Meta · Tiempo total estimado: 3 a 7 días hábiles</p>
+  </div>
+
+  <div class="timeline" id="timeline">
+
+    <div class="step" id="paso-1" data-step="1">
+      <div class="step-node">1</div>
+      <div class="step-card">
+        <div class="step-head" data-toggle>
+          <div>
+            <h3>Crear tu cuenta de Meta Business Manager</h3>
+            <div class="step-meta">
+              <span class="who who-clinica">Tu clínica</span>
+              <span class="time">~15 min</span>
+            </div>
+          </div>
+          <div class="step-controls">
+            <div class="check" data-check aria-label="Marcar paso 1 como completado" aria-checked="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 7"/></svg>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div class="step-intro"><b>Qué vas a hacer:</b> crear la cuenta empresarial de tu clínica en Meta (Facebook), que es el requisito para usar WhatsApp Business oficial.</div>
+            <ol>
+              <li>Ingresa a <a href="https://business.facebook.com" target="_blank" rel="noopener">business.facebook.com</a>.</li>
+              <li>Si tu clínica no tiene cuenta, haz clic en <strong>"Crear cuenta"</strong>.</li>
+              <li>Completa el nombre legal de la clínica, tu nombre como administrador y un correo corporativo.</li>
+              <li>Confirma el correo desde el enlace que envía Meta.</li>
+            </ol>
+            <a class="btn-link" href="https://business.facebook.com" target="_blank" rel="noopener">Ir a Meta Business →</a>
+            <div class="tip"><span class="badge-icon">💡</span><span>Usar el correo del dominio de tu clínica (ej. <em>admin@miclinica.com</em>) acelera la verificación posterior.</span></div>
+            <div class="outcome"><span class="badge-icon">✅</span><span><b>Resultado esperado:</b> tienes una cuenta de Business Manager activa y el correo confirmado.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="paso-2" data-step="2">
+      <div class="step-node">2</div>
+      <div class="step-card">
+        <div class="step-head" data-toggle>
+          <div>
+            <h3>Verificar la empresa ante Meta</h3>
+            <div class="step-meta">
+              <span class="who who-clinica">Tu clínica</span>
+              <span class="time">1–5 días hábiles</span>
+            </div>
+          </div>
+          <div class="step-controls">
+            <div class="check" data-check aria-label="Marcar paso 2 como completado" aria-checked="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 7"/></svg>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div class="step-intro"><b>Qué vas a hacer:</b> demostrar a Meta que tu clínica es una empresa real, subiendo documentos oficiales.</div>
+            <ol>
+              <li>Ve a <strong>Configuración del negocio → Centro de seguridad → Verificación del negocio</strong>.</li>
+              <li>Sube los documentos que Meta solicite:
+                <ul>
+                  <li>Cámara de Comercio o registro mercantil.</li>
+                  <li>NIT / RUT de la clínica.</li>
+                  <li>Factura de servicios a nombre de la empresa (comprobante de dirección).</li>
+                </ul>
+              </li>
+              <li>Espera la respuesta de Meta (entre 1 y 5 días hábiles).</li>
+            </ol>
+            <div class="warn"><span class="badge-icon">⚠️</span><span>El nombre en los documentos debe coincidir <strong>exactamente</strong> con el registrado en Business Manager. Es la causa más común de rechazo.</span></div>
+            <div class="outcome"><span class="badge-icon">✅</span><span><b>Resultado esperado:</b> tu empresa aparece como <strong>"Verificada"</strong> en el Centro de seguridad.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="paso-3" data-step="3">
+      <div class="step-node">3</div>
+      <div class="step-card">
+        <div class="step-head" data-toggle>
+          <div>
+            <h3>Crear la aplicación y activar WhatsApp</h3>
+            <div class="step-meta">
+              <span class="who who-clinica">Tu clínica</span>
+              <span class="time">~20 min</span>
+            </div>
+          </div>
+          <div class="step-controls">
+            <div class="check" data-check aria-label="Marcar paso 3 como completado" aria-checked="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 7"/></svg>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div class="step-intro"><b>Qué vas a hacer:</b> crear una "app" en Meta y activarle el producto WhatsApp. Es el contenedor técnico donde vive tu línea.</div>
+            <ol>
+              <li>Ve a <a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">developers.facebook.com/apps</a>.</li>
+              <li>Haz clic en <strong>"Crear app"</strong> y elige el tipo <strong>"Negocio"</strong>.</li>
+              <li>Vincula la app al Business Manager que verificaste en el paso 2.</li>
+              <li>En el panel de productos, agrega <strong>WhatsApp</strong>.</li>
+            </ol>
+            <a class="btn-link" href="https://developers.facebook.com/apps" target="_blank" rel="noopener">Ir a Meta Developers →</a>
+            <div class="tip"><span class="badge-icon">💡</span><span>Meta crea un número de prueba temporal para que puedas explorar antes de usar el número real.</span></div>
+            <div class="outcome"><span class="badge-icon">✅</span><span><b>Resultado esperado:</b> ves WhatsApp activo en el panel de tu app con un número de prueba.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="paso-4" data-step="4">
+      <div class="step-node">4</div>
+      <div class="step-card">
+        <div class="step-head" data-toggle>
+          <div>
+            <h3>Registrar el número de teléfono de la clínica</h3>
+            <div class="step-meta">
+              <span class="who who-clinica">Tu clínica</span>
+              <span class="time">~30 min + revisión Meta</span>
+            </div>
+          </div>
+          <div class="step-controls">
+            <div class="check" data-check aria-label="Marcar paso 4 como completado" aria-checked="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 7"/></svg>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div class="step-intro"><b>Qué vas a hacer:</b> registrar el número que usará la clínica para enviar mensajes a pacientes. Debe ser un número sin WhatsApp activo.</div>
+            <ol>
+              <li>En <strong>WhatsApp → Configuración de API</strong>, haz clic en <strong>"Agregar número de teléfono"</strong>.</li>
+              <li>Ingresa el número de la clínica. <strong>No</strong> debe estar en WhatsApp normal ni en WhatsApp Business.</li>
+              <li>Verifica por SMS o llamada con el código que recibas.</li>
+              <li>Completa el perfil: nombre visible, categoría <strong>Salud / Servicios médicos</strong>, descripción, dirección, sitio web y logo.</li>
+            </ol>
+            <div class="warn"><span class="badge-icon">⚠️</span><span>El nombre visible del número pasa por revisión de Meta y puede tardar 24–48 horas en aprobarse.</span></div>
+            <div class="outcome"><span class="badge-icon">✅</span><span><b>Resultado esperado:</b> el número aparece verificado con perfil completo en WhatsApp Manager.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="paso-5" data-step="5">
+      <div class="step-node">5</div>
+      <div class="step-card">
+        <div class="step-head" data-toggle>
+          <div>
+            <h3>Aceptar los términos de WhatsApp Business</h3>
+            <div class="step-meta">
+              <span class="who who-clinica">Tu clínica</span>
+              <span class="time">~5 min</span>
+            </div>
+          </div>
+          <div class="step-controls">
+            <div class="check" data-check aria-label="Marcar paso 5 como completado" aria-checked="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 7"/></svg>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div class="step-intro"><b>Qué vas a hacer:</b> aceptar el contrato oficial de WhatsApp Business para poder enviar mensajes reales a pacientes.</div>
+            <p>Un usuario con rol de <strong>administrador</strong> del Business Manager debe aceptar los <em>"WhatsApp Business Solution Terms"</em> dentro de la plataforma de Meta.</p>
+            <div class="tip"><span class="badge-icon">💡</span><span>Este paso es obligatorio. Sin él no podrás enviar mensajes fuera del modo de prueba.</span></div>
+            <div class="outcome"><span class="badge-icon">✅</span><span><b>Resultado esperado:</b> los términos aparecen como aceptados en tu cuenta de Meta.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="phase-header phase-2">
+    <h2>Fase 2 — Conectar tu WhatsApp</h2>
+    <p>Pasos 6 al 8 · Los realizas tú en Meta · Soporte te enviará los datos que necesitas pegar · Tiempo estimado: 1 a 2 días</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="step" id="paso-6" data-step="6">
+      <div class="step-node">6</div>
+      <div class="step-card">
+        <div class="step-head" data-toggle>
+          <div>
+            <h3>Autorizar la vinculación de tu WhatsApp</h3>
+            <div class="step-meta">
+              <span class="who who-clinica">Tu clínica</span>
+              <span class="time">~30 min</span>
+            </div>
+          </div>
+          <div class="step-controls">
+            <div class="check" data-check aria-label="Marcar paso 6 como completado" aria-checked="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 7"/></svg>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div class="step-intro"><b>Qué vas a hacer:</b> dar permiso en Meta para que tu WhatsApp quede vinculado al sistema. Soporte te indicará cuándo iniciar este paso.</div>
+            <ol>
+              <li>Abre el enlace de vinculación que te envíe soporte e inicia sesión con tu cuenta de Meta.</li>
+              <li>Cuando Meta lo pida, haz clic en <strong>Autorizar</strong> y selecciona tu Business Manager y tu número de WhatsApp.</li>
+              <li>Al finalizar, Meta mostrará unos <strong>códigos de identificación</strong>. Cópialos.</li>
+              <li>Genera una <strong>clave de acceso permanente</strong> (no uses la temporal de 24 horas).</li>
+              <li>Envía esos códigos y la clave a soporte por el canal seguro que te indiquen (correo corporativo).</li>
+            </ol>
+            <div class="tip"><span class="badge-icon">💡</span><span>No envíes claves por WhatsApp personal. Usa siempre el correo o canal que te indique soporte.</span></div>
+            <p class="tech-note">En Meta verás nombres como <code class="field">Phone Number ID</code>, <code class="field">WABA ID</code> y <code class="field">Access Token</code>. Solo cópialos y envíalos — no necesitas entender qué significan.</p>
+            <div class="outcome"><span class="badge-icon">✅</span><span><b>Resultado esperado:</b> autorizaste la vinculación y enviaste los códigos a soporte.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="paso-7" data-step="7">
+      <div class="step-node">7</div>
+      <div class="step-card">
+        <div class="step-head" data-toggle>
+          <div>
+            <h3>Configurar la conexión de respuestas</h3>
+            <div class="step-meta">
+              <span class="who who-clinica">Tu clínica</span>
+              <span class="time">~20 min</span>
+            </div>
+          </div>
+          <div class="step-controls">
+            <div class="check" data-check aria-label="Marcar paso 7 como completado" aria-checked="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 7"/></svg>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div class="step-intro"><b>Qué vas a hacer:</b> pegar en Meta los datos que te envía soporte, para que las respuestas de tus pacientes lleguen al sistema.</div>
+            <ol>
+              <li>En Meta, ve a <strong>WhatsApp → Configuración → Webhooks</strong> (o "Devolución de llamada").</li>
+              <li>Pega la <strong>URL de conexión</strong> que te envió soporte por correo.</li>
+              <li>Pega el <strong>código de verificación</strong> que te envió soporte.</li>
+              <li>Haz clic en <strong>Verificar y guardar</strong>.</li>
+              <li>Activa las casillas de <strong>mensajes</strong> y <strong>estado de plantillas</strong>.</li>
+              <li>Confirma que aparezca el ícono verde <strong>"Verificado"</strong>.</li>
+            </ol>
+            <div class="tip"><span class="badge-icon">💡</span><span>Si no ves la opción de Webhooks, pide a soporte una captura de dónde encontrarla según tu pantalla de Meta.</span></div>
+            <div class="outcome"><span class="badge-icon">✅</span><span><b>Resultado esperado:</b> la conexión muestra estado <strong>Verificado</strong> con ícono verde.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="paso-8" data-step="8">
+      <div class="step-node">8</div>
+      <div class="step-card">
+        <div class="step-head" data-toggle>
+          <div>
+            <h3>Crear las plantillas de mensajes</h3>
+            <div class="step-meta">
+              <span class="who who-clinica">Tu clínica</span>
+              <span class="time">~1 hora + revisión Meta</span>
+            </div>
+          </div>
+          <div class="step-controls">
+            <div class="check" data-check aria-label="Marcar paso 8 como completado" aria-checked="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M4 12l5 5L20 7"/></svg>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <div class="step-intro"><b>Qué vas a hacer:</b> crear los textos de los mensajes que enviarás a pacientes (confirmaciones, recordatorios, avisos). Meta debe aprobar cada uno antes de usarlo.</div>
+            <ol>
+              <li>Ve a <strong>WhatsApp Manager → Plantillas de mensajes → Crear plantilla</strong>.</li>
+              <li>Elige la categoría: <strong>Utilidad</strong> (citas, resultados), <strong>Marketing</strong> o <strong>Autenticación</strong>.</li>
+              <li>Copia el texto exacto que te envió soporte. Incluye los espacios para nombre, fecha, etc.</li>
+              <li>Envía a revisión y espera la aprobación de Meta (minutos, máximo 24 horas).</li>
+              <li>Repite hasta crear todas las plantillas que te indicó soporte.</li>
+            </ol>
+            <div class="warn"><span class="badge-icon">⚠️</span><span>Por protección de datos (Ley 1581), no incluyas diagnósticos ni resultados médicos en el texto. Usa frases como: <em>"Su resultado ya está disponible, ingrese al portal para consultarlo"</em>.</span></div>
+            <div class="outcome"><span class="badge-icon">✅</span><span><b>Resultado esperado:</b> las plantillas necesarias aparecen como <strong>Aprobadas</strong> en WhatsApp Manager.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="panel summary">
+    <h2>Resumen de lo que haces tú</h2>
+    <div class="summary-cards">
+      <div class="summary-card">
+        <span class="phase-num">Fase 1</span>
+        <span>Pasos 1–5: Crear cuenta en Meta, verificar empresa, registrar número y aceptar términos</span>
+      </div>
+      <div class="summary-card">
+        <span class="phase-num">Fase 2</span>
+        <span>Pasos 6–8: Autorizar vinculación, configurar conexión y crear plantillas de mensajes</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-steps panel">
+    <h2>¿Qué sigue cuando termines los 8 pasos?</h2>
+    <p>Estos pasos los hace el equipo de soporte. Tú solo debes estar pendiente de tu correo y teléfono:</p>
+    <ol>
+      <li><strong>Pruebas:</strong> recibirás mensajes de prueba en tu celular. Confirma que lleguen bien y responde si te lo piden.</li>
+      <li><strong>Activación:</strong> soporte te avisará cuando WhatsApp quede listo para usar con pacientes reales.</li>
+      <li><strong>Entrega:</strong> recibirás un resumen con los datos de tu línea y las plantillas aprobadas.</li>
+    </ol>
+  </section>
+
+  <section class="glossary panel">
+    <details>
+      <summary>Glosario — términos que puedes encontrar</summary>
+      <dl>
+        <dt>Business Manager</dt>
+        <dd>Cuenta empresarial de Meta donde se administra tu clínica y WhatsApp.</dd>
+        <dt>Webhook / Devolución de llamada</dt>
+        <dd>Sección en Meta donde pegas la URL y el código que te envía soporte.</dd>
+        <dt>Plantilla</dt>
+        <dd>Texto preaprobado por Meta para enviar mensajes a pacientes (citas, recordatorios, avisos).</dd>
+        <dt>WABA ID</dt>
+        <dd>Código de tu cuenta de WhatsApp en Meta. Cópialo y envíalo a soporte.</dd>
+        <dt>Phone Number ID</dt>
+        <dd>Código de tu número de teléfono en Meta. Cópialo y envíalo a soporte.</dd>
+        <dt>Access Token</dt>
+        <dd>Clave de acceso permanente. Genérala en Meta y envíala a soporte por correo.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="help">
+    <h2>¿Te quedaste atascado?</h2>
+    <p>Escríbenos indicando en qué paso te quedaste (del 1 al 8) y, si puedes, adjunta una captura de pantalla.</p>
+    <a href="https://ixonline.co/#/autenticarse" target="_blank" rel="noopener">Contactar soporte Qrystalos</a>
+  </section>
+</main>
+
+<footer>Guía de activación de WhatsApp — Qrystalos</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'qrystalos_whatsapp_manual_progress';
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const progressFill = document.getElementById('progressFill');
+  const pctLabel = document.getElementById('pctLabel');
+  const countLabel = document.getElementById('countLabel');
+  const tocLinks = Array.from(document.querySelectorAll('#toc a'));
+
+  function loadState(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function updateProgress(){
+    const total = steps.length;
+    const done = steps.filter(s => s.classList.contains('done')).length;
+    const pct = Math.round((done / total) * 100);
+    pctLabel.textContent = pct + '%';
+    countLabel.textContent = done + ' de ' + total + ' pasos completados';
+    progressFill.style.width = pct + '%';
+
+    tocLinks.forEach(link => {
+      const id = link.getAttribute('href').slice(1);
+      const step = document.getElementById(id);
+      if(step && step.classList.contains('done')) link.classList.add('done');
+      else link.classList.remove('done');
+    });
+  }
+
+  function applyState(state){
+    steps.forEach(step => {
+      const id = step.getAttribute('data-step');
+      const check = step.querySelector('[data-check]');
+      if(state[id]){
+        step.classList.add('done');
+        if(check) check.setAttribute('aria-checked', 'true');
+      }
+    });
+    updateProgress();
+  }
+
+  steps.forEach(step => {
+    const id = step.getAttribute('data-step');
+    const head = step.querySelector('[data-toggle]');
+    const card = step.querySelector('.step-card');
+    const body = step.querySelector('.step-body');
+    const checkBtn = step.querySelector('[data-check]');
+
+    head.addEventListener('click', (e) => {
+      if(e.target.closest('[data-check]')) return;
+      const isOpen = card.classList.toggle('open');
+      body.style.maxHeight = isOpen ? body.scrollHeight + 'px' : '0px';
+    });
+
+    checkBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      step.classList.toggle('done');
+      const checked = step.classList.contains('done');
+      checkBtn.setAttribute('aria-checked', checked);
+      const state = loadState();
+      state[id] = checked;
+      saveState(state);
+      updateProgress();
+    });
+
+    checkBtn.setAttribute('tabindex', '0');
+    checkBtn.setAttribute('role', 'checkbox');
+    checkBtn.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        checkBtn.click();
+      }
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    if(!confirm('¿Reiniciar todo el progreso?')) return;
+    saveState({});
+    steps.forEach(s => {
+      s.classList.remove('done');
+      const check = s.querySelector('[data-check]');
+      if(check) check.setAttribute('aria-checked', 'false');
+    });
+    updateProgress();
+  });
+
+  applyState(loadState());
+
+  const firstOpen = steps.find(s => !s.classList.contains('done')) || steps[0];
+  if(firstOpen){
+    const card = firstOpen.querySelector('.step-card');
+    const body = firstOpen.querySelector('.step-body');
+    card.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+})();
+</script>
+
+</body>
+</html>
